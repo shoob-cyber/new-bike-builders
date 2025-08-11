@@ -1,3 +1,4 @@
+<script src="index.js"></script>
 <!DOCTYPE html>
 <html>
   <head>
@@ -57,8 +58,31 @@
         </ul>
         <div class="login-btn">
           <a href="/getquote.html">
-            <button data-translate="Get the Quote">Get the Quote</button>
+            <button data-translate="Get the Quote" class="btn get-quote-btn">
+              Get the Quote
+            </button>
           </a>
+          <!-- Theme Toggle Button beside Get the Quote -->
+          <div
+            class="theme-toggle"
+            style="display: inline-flex; align-items: center; margin-left: 12px"
+          >
+            <input
+              type="checkbox"
+              id="darkModeToggle"
+              aria-label="Toggle dark mode"
+              style="display: none"
+            />
+            <label
+              for="darkModeToggle"
+              class="toggle-label"
+              style="margin-bottom: 0; cursor: pointer"
+            >
+              <i class="fas fa-sun"></i>
+              <span class="toggle-ball"></span>
+              <i class="fas fa-moon"></i>
+            </label>
+          </div>
         </div>
         <div class="theme-toggle">
           <input
@@ -73,182 +97,179 @@
           </label>
         </div>
       </nav>
-      
     </div>
     <section class="book-section">
-        <div class="book-content">
-          <h2 data-translate="Book Your Dream Bike">Book Your Dream Bike</h2>
-          <p
-            data-translate="Secure your bike with a booking payment. Select from our available inventory and complete your booking with a simple payment process."
-          >
-            Secure your bike with a booking payment. Select from our available
-            inventory and complete your booking with a simple payment process.
-          </p>
+      <div class="book-content">
+        <h2 data-translate="Book Your Dream Bike">Book Your Dream Bike</h2>
+        <p
+          data-translate="Secure your bike with a booking payment. Select from our available inventory and complete your booking with a simple payment process."
+        >
+          Secure your bike with a booking payment. Select from our available
+          inventory and complete your booking with a simple payment process.
+        </p>
 
-          <div class="book-steps">
-            <div class="book-step">
-              <div class="step-number">1</div>
-              <div class="step-content">
-                <h4 data-translate="Select Your Bike">Select Your Bike</h4>
-                <p
-                  data-translate="Choose from our available inventory of premium bikes."
-                >
-                  Choose from our available inventory of premium bikes.
-                </p>
-              </div>
+        <div class="book-steps">
+          <div class="book-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h4 data-translate="Select Your Bike">Select Your Bike</h4>
+              <p
+                data-translate="Choose from our available inventory of premium bikes."
+              >
+                Choose from our available inventory of premium bikes.
+              </p>
             </div>
-            <div class="book-step">
-              <div class="step-number">2</div>
-              <div class="step-content">
-                <h4 data-translate="Make Payment">Make Payment</h4>
-                <p data-translate="Pay the booking amount via UPI">
-                  Pay the booking amount via UPI
-                </p>
-              </div>
+          </div>
+          <div class="book-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h4 data-translate="Make Payment">Make Payment</h4>
+              <p data-translate="Pay the booking amount via UPI">
+                Pay the booking amount via UPI
+              </p>
             </div>
-            <div class="book-step">
-              <div class="step-number">3</div>
-              <div class="step-content">
-                <h4 data-translate="Complete Booking">Complete Booking</h4>
-                <p
-                  data-translate="Submit your payment details and receive confirmation of your booking."
-                >
-                  Submit your payment details and receive confirmation of your
-                  booking.
-                </p>
-              </div>
+          </div>
+          <div class="book-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h4 data-translate="Complete Booking">Complete Booking</h4>
+              <p
+                data-translate="Submit your payment details and receive confirmation of your booking."
+              >
+                Submit your payment details and receive confirmation of your
+                booking.
+              </p>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="book-form-container" id="book-form">
-          <form id="book-bike-form" class="book-form">
-            <h3 data-translate="Bike Booking Form">Bike Booking Form</h3>
+      <div class="book-form-container" id="book-form">
+        <form id="book-bike-form" class="book-form">
+          <h3 data-translate="Bike Booking Form">Bike Booking Form</h3>
 
-            <div class="form-group">
-              <label for="book-name" data-translate="Full Name*"
-                >Full Name*</label
-              >
-              <input
-                type="text"
-                id="book-name"
-                name="name"
-                placeholder="Your name"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="book-email" data-translate="Email*">Email*</label>
-              <input
-                type="email"
-                id="book-email"
-                name="email"
-                placeholder="Your email"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="book-phone" data-translate="Phone Number*"
-                >Phone Number*</label
-              >
-              <input
-                type="tel"
-                id="book-phone"
-                name="phone"
-                placeholder="Your phone number"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="book-bike" data-translate="Select Bike*"
-                >Select Bike*</label
-              >
-              <select id="book-bike" name="bikeId" required>
-                <option value="">Loading bikes...</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label data-translate="Payment Method*">Payment Method*</label>
-              <div class="payment-methods">
-                <label class="payment-method">
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="UPI"
-                    checked
-                  />
-                  <div class="payment-option">
-                    <img src="https://m.economictimes.com/thumb/msid-74960608,width-1200,height-900,resizemode-4,imgsize-49172/upi-twitter.jpg" alt="UPI" />
-                    <span>UPI</span>
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label data-translate="Payment QR Code">Payment QR Code</label>
-              <div class="qr-code-container">
-                <img src="./assets/qe.jpeg" alt="Payment QR Code" />
-                <p data-translate="Scan this QR code to make payment">
-                  Scan this QR code to make payment
-                </p>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="book-amount" data-translate="Amount Paid (₹)*"
-                >Amount Paid (₹)*</label
-              >
-              <input
-                type="number"
-                id="book-amount"
-                name="amount"
-                placeholder="Enter amount paid"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="book-transaction" data-translate="Transaction ID*"
-                >Transaction ID*</label
-              >
-              <input
-                type="text"
-                id="book-transaction"
-                name="transactionId"
-                placeholder="Enter transaction ID"
-                required
-              />
-            </div>
-
-            <div class="form-group checkbox-group">
-              <input
-                type="checkbox"
-                id="agree-terms-book"
-                name="agree-terms"
-                required
-              />
-              <label
-                for="agree-terms-book"
-                data-translate="I agree to the terms and conditions and privacy policy*"
-                >I agree to the terms and conditions and privacy policy*</label
-              >
-            </div>
-
-            <button
-              type="submit"
-              class="submit-btn"
-              data-translate="Complete Booking"
+          <div class="form-group">
+            <label for="book-name" data-translate="Full Name*"
+              >Full Name*</label
             >
-              Complete Booking
-            </button>
-          </form>
-        </div>
-      </section>
+            <input
+              type="text"
+              id="book-name"
+              name="name"
+              placeholder="Your name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="book-email" data-translate="Email*">Email*</label>
+            <input
+              type="email"
+              id="book-email"
+              name="email"
+              placeholder="Your email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="book-phone" data-translate="Phone Number*"
+              >Phone Number*</label
+            >
+            <input
+              type="tel"
+              id="book-phone"
+              name="phone"
+              placeholder="Your phone number"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="book-bike" data-translate="Select Bike*"
+              >Select Bike*</label
+            >
+            <select id="book-bike" name="bikeId" required>
+              <option value="">Loading bikes...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label data-translate="Payment Method*">Payment Method*</label>
+            <div class="payment-methods">
+              <label class="payment-method">
+                <input type="radio" name="paymentMethod" value="UPI" checked />
+                <div class="payment-option">
+                  <img
+                    src="https://m.economictimes.com/thumb/msid-74960608,width-1200,height-900,resizemode-4,imgsize-49172/upi-twitter.jpg"
+                    alt="UPI"
+                  />
+                  <span>UPI</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-translate="Payment QR Code">Payment QR Code</label>
+            <div class="qr-code-container">
+              <img src="./assets/qe.jpeg" alt="Payment QR Code" />
+              <p data-translate="Scan this QR code to make payment">
+                Scan this QR code to make payment
+              </p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="book-amount" data-translate="Amount Paid (₹)*"
+              >Amount Paid (₹)*</label
+            >
+            <input
+              type="number"
+              id="book-amount"
+              name="amount"
+              placeholder="Enter amount paid"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="book-transaction" data-translate="Transaction ID*"
+              >Transaction ID*</label
+            >
+            <input
+              type="text"
+              id="book-transaction"
+              name="transactionId"
+              placeholder="Enter transaction ID"
+              required
+            />
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input
+              type="checkbox"
+              id="agree-terms-book"
+              name="agree-terms"
+              required
+            />
+            <label
+              for="agree-terms-book"
+              data-translate="I agree to the terms and conditions and privacy policy*"
+              >I agree to the terms and conditions and privacy policy*</label
+            >
+          </div>
+
+          <button
+            type="submit"
+            class="submit-btn"
+            data-translate="Complete Booking"
+          >
+            Complete Booking
+          </button>
+        </form>
+      </div>
+    </section>
 
     <footer class="footer">
       <div class="footer-content">
@@ -322,9 +343,7 @@
             Kabristaan k bagal me, Gaushala Chowk Mandir , Muzaffarpur, Bihar
             842002
           </p>
-          <span itemprop="telephone"
-            >+91 8210283582 /  9835844897</span
-          >
+          <span itemprop="telephone">+91 8210283582 / 9835844897</span>
         </div>
       </div>
       <div class="footer-bottom">
@@ -561,6 +580,59 @@
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const darkModeToggle = document.getElementById("darkModeToggle");
+
+        // Check for saved user preference or system preference
+        const checkDarkModePreference = () => {
+          const savedTheme = localStorage.getItem("theme");
+          const systemPrefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+          if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+            document.body.classList.add("dark-mode");
+            if (darkModeToggle) darkModeToggle.checked = true;
+          } else {
+            document.body.classList.remove("dark-mode");
+            if (darkModeToggle) darkModeToggle.checked = false;
+          }
+        };
+
+        // Initialize dark mode
+        checkDarkModePreference();
+
+        // Desktop toggle event
+        if (darkModeToggle) {
+          darkModeToggle.addEventListener("change", function () {
+            if (this.checked) {
+              document.body.classList.add("dark-mode");
+              localStorage.setItem("theme", "dark");
+            } else {
+              document.body.classList.remove("dark-mode");
+              localStorage.setItem("theme", "light");
+            }
+          });
+        }
+
+        // Watch for system theme changes
+        window
+          .matchMedia("(prefers-color-scheme: dark)")
+          .addEventListener("change", (e) => {
+            const newColorScheme = e.matches ? "dark" : "light";
+            if (!localStorage.getItem("theme")) {
+              if (newColorScheme === "dark") {
+                document.body.classList.add("dark-mode");
+                if (darkModeToggle) darkModeToggle.checked = true;
+              } else {
+                document.body.classList.remove("dark-mode");
+                if (darkModeToggle) darkModeToggle.checked = false;
+              }
+            }
+          });
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const darkModeToggle = document.getElementById("darkModeToggle");
         const mobileDarkModeToggle = document.getElementById(
           "mobileDarkModeToggle"
         );
@@ -747,7 +819,6 @@
       </a>
     </div>
 
-    
     <div id="whatsappModal" class="modal">
       <div class="modal-content">
         <span class="close">&times;</span>
@@ -761,7 +832,6 @@
       </div>
     </div>
 
-    
     <div id="callModal" class="modal">
       <div class="modal-content">
         <span class="close">&times;</span>

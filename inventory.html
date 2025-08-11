@@ -3,39 +3,25 @@
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta charset="utf-8" />
-    <title>Inventory | Bike Builders</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="inventory.css" />
+    <title>Inventory | Alfa Motors World</title>
+    <link rel="stylesheet" href="./global.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./inventory.css" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
     />
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"
-    />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
   </head>
 
   <body>
     <div class="hero-section inventory-hero">
-      <div class="overlay">
-        <div class="rectangle"></div>
-        <div class="gradient"></div>
-      </div>
-
       <nav class="navbar">
         <a href="index.html" class="logo-link">
           <div class="logo">
             <img
               src="./assets/logo2.svg"
               class="logo-img"
-              alt="Bike Builders Logo"
+              alt="Alfa Motors World Logo"
               itemprop="logo"
             />
           </div>
@@ -43,449 +29,340 @@
         <ul class="nav-links">
           <li><a href="index.html" data-translate="Home">Home</a></li>
           <li>
-            <a href="inventory.html" data-translate="Buy Bike">Buy Bike</a>
-          </li>
-          <li>
-            <a href="sell.html" data-translate="Sell Your Bike"
-              >Sell Your Bike</a
+            <a href="inventory.html" class="active" data-translate="Buy Car"
+              >Buy Car</a
             >
           </li>
           <li>
-            <a
-              href="about.html"
-              aria-label="About Bike Builders"
-              data-translate="About Us"
-              >About Us</a
-            >
+            <a href="sell.html" data-translate="Sell Your Car">Sell Your Car</a>
           </li>
-          <li>
-            <a
-              href="book.html"
-              aria-label="Book Bike"
-              data-translate="Book Bike"
-              >Book Bike</a
-            >
-          </li>
-          <li><a href="./updates.html" data-translate="Updates">Updates</a></li>
+          <li><a href="about.html" data-translate="About Us">About Us</a></li>
+          <li><a href="#" data-translate="Updates">Updates</a></li>
           <li><a href="contact.html" data-translate="Contact">Contact</a></li>
         </ul>
         <div class="login-btn">
           <a href="/getquote.html">
             <button data-translate="Get the Quote">Get the Quote</button>
           </a>
-        </div>
-        <div class="theme-toggle">
-          <input
-            type="checkbox"
-            id="darkModeToggle"
-            aria-label="Toggle dark mode"
-          />
-          <label for="darkModeToggle" class="toggle-label">
-            <i class="fas fa-sun"></i>
-            <i class="fas fa-moon"></i>
-            <span class="toggle-ball"></span>
-          </label>
+          <!-- Theme Toggle Button beside Get the Quote -->
+          <div class="theme-toggle" style="display:inline-flex;align-items:center;margin-left:12px;">
+            <input type="checkbox" id="darkModeToggle" aria-label="Toggle dark mode" style="display:none;">
+            <label for="darkModeToggle" class="toggle-label" style="margin-bottom:0;cursor:pointer;">
+              <i class="fas fa-sun"></i>
+              <span class="toggle-ball"></span>
+              <i class="fas fa-moon"></i>
+            </label>
+          </div>
         </div>
       </nav>
       <section class="inventory-section full-inventory">
         <div class="inventory-content">
-          <!-- Add this inside the inventory-section div, right after the search-container -->
-          <div class="filters-container">
-            <!-- Desktop Filters -->
-            <div class="desktop-filters">
-              <button class="filter-btn" data-filter="all">
-                <span data-translate="All Bikes">All Bikes</span>
-              </button>
+          <!-- Left sidebar filters -->
+          <div class="sidebar-filters">
+            <div class="filters-container">
+              <h3 data-translate="Filters">Filters</h3>
+              <div class="filter-group">
+                <button
+                  class="filter-btn"
+                  data-filter="all"
+                  data-translate="All Cars"
+                >
+                  All Cars
+                </button>
+              </div>
 
               <div class="filter-group">
-                <button class="filter-btn" data-filter="price">
-                  <span data-translate="Price">Price</span>
-                  <i class="fas fa-chevron-down"></i>
+                <button
+                  class="filter-btn"
+                  data-filter="price"
+                  data-translate="Price"
+                >
+                  Price <i class="fas fa-chevron-down"></i>
                 </button>
                 <div class="filter-dropdown" id="price-dropdown">
-                  <div class="price-presets">
-                    <button class="price-preset" data-min="0" data-max="50000">
-                      <span data-translate="Under 50K">Under 50K</span>
-                    </button>
-                    <button
-                      class="price-preset"
-                      data-min="50000"
-                      data-max="100000"
-                    >
-                      <span data-translate="50K-1L">50K-1L</span>
-                    </button>
-                    <button
-                      class="price-preset"
-                      data-min="100000"
-                      data-max="200000"
-                    >
-                      <span data-translate="1L-2L">1L-2L</span>
-                    </button>
-                    <button
-                      class="price-preset"
-                      data-min="200000"
-                      data-max="500000"
-                    >
-                      <span data-translate="2L-5L">2L-5L</span>
-                    </button>
-                    <button class="price-preset" data-min="500000">
-                      <span data-translate="5L+">5L+</span>
-                    </button>
-                  </div>
-                  <div class="price-range-inputs">
-                    <div class="range-input">
-                      <label for="min-price">Min</label>
-                      <input type="number" id="min-price" placeholder="Min" />
+                  <div class="price-range">
+                    <div class="range-inputs">
+                      <input
+                        type="number"
+                        id="min-price"
+                        placeholder="Min"
+                        min="0"
+                      />
+                      <span>to</span>
+                      <input
+                        type="number"
+                        id="max-price"
+                        placeholder="Max"
+                        min="0"
+                      />
                     </div>
-                    <div class="range-input">
-                      <label for="max-price">Max</label>
-                      <input type="number" id="max-price" placeholder="Max" />
+                    <div class="price-presets">
+                      <button
+                        class="price-preset"
+                        data-min="0"
+                        data-max="50000"
+                      >
+                        Under 50K
+                      </button>
+                      <button
+                        class="price-preset"
+                        data-min="50000"
+                        data-max="100000"
+                      >
+                        50K-1L
+                      </button>
+                      <button
+                        class="price-preset"
+                        data-min="100000"
+                        data-max="200000"
+                      >
+                        1L-2L
+                      </button>
+                      <button
+                        class="price-preset"
+                        data-min="200000"
+                        data-max="500000"
+                      >
+                        2L-5L
+                      </button>
+                      <button class="price-preset" data-min="500000">
+                        5L+
+                      </button>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div class="filter-group">
-                <button class="filter-btn" data-filter="brand">
-                  <span data-translate="Brand">Brand</span>
-                  <i class="fas fa-chevron-down"></i>
+                <button
+                  class="filter-btn"
+                  data-filter="brand"
+                  data-translate="Brand"
+                >
+                  Brand <i class="fas fa-chevron-down"></i>
                 </button>
                 <div class="filter-dropdown" id="brand-dropdown">
-                  <div class="brand-options">
-                    <button class="filter-option" data-brand="Royal Enfield">
-                      Royal Enfield
+                  <div class="filter-options brand-options">
+                    <button class="filter-option" data-brand="Audi">
+                      Audi
                     </button>
-                    <button class="filter-option" data-brand="Bajaj">
-                      Bajaj
+                    <button class="filter-option" data-brand="Bentley">
+                      Bentley
                     </button>
-                    <button class="filter-option" data-brand="Hero">
-                      Hero
+                    <button class="filter-option" data-brand="BMW">BMW</button>
+                    <button class="filter-option" data-brand="Chevrolet">
+                      Chevrolet
                     </button>
-                    <button class="filter-option" data-brand="Yamaha">
-                      Yamaha
+                    <button class="filter-option" data-brand="Chrysler">
+                      Chrysler
                     </button>
-                    <button class="filter-option" data-brand="KTM">KTM</button>
-                    <button class="filter-option" data-brand="TVS">TVS</button>
+                    <button class="filter-option" data-brand="Ferrari">
+                      Ferrari
+                    </button>
+                    <button class="filter-option" data-brand="FIAT">
+                      FIAT
+                    </button>
+                    <button class="filter-option" data-brand="Ford">
+                      Ford
+                    </button>
                     <button class="filter-option" data-brand="Honda">
                       Honda
                     </button>
+                    <button class="filter-option" data-brand="Hyundai">
+                      Hyundai
+                    </button>
+                    <button class="filter-option" data-brand="Isuzu">
+                      Isuzu
+                    </button>
+                    <button class="filter-option" data-brand="Jaguar">
+                      Jaguar
+                    </button>
+                    <button class="filter-option" data-brand="Jeep">
+                      Jeep
+                    </button>
+                    <button class="filter-option" data-brand="Kia">Kia</button>
+                    <button class="filter-option" data-brand="Lamborghini">
+                      Lamborghini
+                    </button>
+                    <button class="filter-option" data-brand="Land Rover">
+                      Land Rover
+                    </button>
+                    <button class="filter-option" data-brand="Lexus">
+                      Lexus
+                    </button>
+                    <button class="filter-option" data-brand="Lotus">
+                      Lotus
+                    </button>
+                    <button class="filter-option" data-brand="Maybach">
+                      Maybach
+                    </button>
+                    <button class="filter-option" data-brand="Mazda">
+                      Mazda
+                    </button>
+                    <button class="filter-option" data-brand="McLaren">
+                      McLaren
+                    </button>
+                    <button class="filter-option" data-brand="Mercedes-Benz">
+                      Mercedes-Benz
+                    </button>
+                    <button class="filter-option" data-brand="MINI">
+                      MINI
+                    </button>
+                    <button class="filter-option" data-brand="Mitsubishi">
+                      Mitsubishi
+                    </button>
+                    <button class="filter-option" data-brand="Nissan">
+                      Nissan
+                    </button>
+                    <button class="filter-option" data-brand="Porsche">
+                      Porsche
+                    </button>
+                    <button class="filter-option" data-brand="Rolls-Royce">
+                      Rolls-Royce
+                    </button>
+                    <button class="filter-option" data-brand="SRT">SRT</button>
                     <button class="filter-option" data-brand="Suzuki">
                       Suzuki
                     </button>
-                    <button class="filter-option" data-brand="Jawa">
-                      Jawa
+                    <button class="filter-option" data-brand="Toyota">
+                      Toyota
                     </button>
-                    <button class="filter-option" data-brand="BMW Motorrad">
-                      BMW
+                    <button class="filter-option" data-brand="Volkswagen">
+                      Volkswagen
                     </button>
-                    <button class="filter-option" data-brand="Harley-Davidson">
-                      Harley
-                    </button>
-                    <button class="filter-option" data-brand="Kawasaki">
-                      Kawasaki
+                    <button class="filter-option" data-brand="Volvo">
+                      Volvo
                     </button>
                   </div>
                 </div>
               </div>
-
               <div class="filter-group">
-                <button class="filter-btn" data-filter="year">
-                  <span data-translate="Year">Year</span>
-                  <i class="fas fa-chevron-down"></i>
+                <button
+                  class="filter-btn"
+                  data-filter="year"
+                  data-translate="Year"
+                >
+                  Year <i class="fas fa-chevron-down"></i>
                 </button>
                 <div class="filter-dropdown" id="year-dropdown">
-                  <div class="year-range">
-                    <div class="range-values">
-                      <span id="year-min-value">2015</span> -
-                      <span id="year-max-value">2024</span>
-                    </div>
-                    <div class="range-sliders">
+                  <div class="year-slider">
+                    <div class="slider-container">
                       <input
                         type="range"
                         id="year-min"
-                        min="2000"
+                        min="2015"
                         max="2024"
                         value="2015"
+                        step="1"
                       />
                       <input
                         type="range"
                         id="year-max"
-                        min="2000"
+                        min="2015"
                         max="2024"
                         value="2024"
+                        step="1"
                       />
+                    </div>
+                    <div class="year-values">
+                      <span id="year-min-value">2015</span>
+                      <span>to</span>
+                      <span id="year-max-value">2024</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div class="filter-group">
-                <button class="filter-btn" data-filter="km">
-                  <span data-translate="KM Driven">KM Driven</span>
-                  <i class="fas fa-chevron-down"></i>
+                <button
+                  class="filter-btn"
+                  data-filter="km"
+                  data-translate="KM Driven"
+                >
+                  KM Driven <i class="fas fa-chevron-down"></i>
                 </button>
                 <div class="filter-dropdown" id="km-dropdown">
-                  <div class="km-range">
-                    <div class="range-values">
-                      <span id="km-min-value">0</span> -
-                      <span id="km-max-value">50,000</span> km
-                    </div>
-                    <div class="range-sliders">
+                  <div class="km-slider">
+                    <div class="slider-container">
                       <input
                         type="range"
                         id="km-min"
                         min="0"
-                        max="100000"
+                        max="50000"
                         value="0"
-                        step="1000"
+                        step="500"
                       />
                       <input
                         type="range"
                         id="km-max"
                         min="0"
-                        max="100000"
+                        max="50000"
                         value="50000"
-                        step="1000"
+                        step="500"
                       />
+                    </div>
+                    <div class="km-values">
+                      <span id="km-min-value">0</span>
+                      <span>to</span>
+                      <span id="km-max-value">50,000</span>
+                      <span>km</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div class="filter-group">
-                <button class="filter-btn" data-filter="owner">
-                  <span data-translate="Ownership">Ownership</span>
-                  <i class="fas fa-chevron-down"></i>
+                <button
+                  class="filter-btn"
+                  data-filter="owner"
+                  data-translate="Ownership"
+                >
+                  Ownership <i class="fas fa-chevron-down"></i>
                 </button>
                 <div class="filter-dropdown" id="owner-dropdown">
-                  <div class="ownership-options">
+                  <div class="filter-options ownership-options">
                     <button class="filter-option" data-owner="1">
-                      <span data-translate="1st Owner">1st Owner</span>
+                      1st Owner
                     </button>
                     <button class="filter-option" data-owner="2">
-                      <span data-translate="2nd Owner">2nd Owner</span>
+                      2nd Owner
                     </button>
                     <button class="filter-option" data-owner="3">
-                      <span data-translate="3+ Owner">3+ Owner</span>
+                      3+ Owner
                     </button>
                   </div>
                 </div>
               </div>
 
               <div class="filter-group">
-                <button class="filter-btn" data-filter="fuel">
-                  <span data-translate="Fuel Type">Fuel Type</span>
-                  <i class="fas fa-chevron-down"></i>
+                <button
+                  class="filter-btn"
+                  data-filter="fuel"
+                  data-translate="Fuel Type"
+                >
+                  Fuel Type <i class="fas fa-chevron-down"></i>
                 </button>
                 <div class="filter-dropdown" id="fuel-dropdown">
-                  <div class="fuel-options">
+                  <div class="filter-options fuel-options">
                     <button class="filter-option" data-fuel="Petrol">
-                      <span data-translate="Petrol">Petrol</span>
+                      Petrol
                     </button>
                     <button class="filter-option" data-fuel="Electric">
-                      <span data-translate="Electric">Electric</span>
+                      Electric
                     </button>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-
-          <!-- Mobile Filters Overlay -->
-          <div class="mobile-filters-container">
-            <div class="mobile-filters">
-              <div class="mobile-filters-header">
-                <h3 data-translate="Filters">Filters</h3>
-                <button class="close-filters-btn">&times;</button>
-              </div>
-
-              <div class="mobile-filter-group">
-                <h4 data-translate="Price">Price</h4>
-                <div class="price-presets">
-                  <button class="price-preset" data-min="0" data-max="50000">
-                    <span data-translate="Under 50K">Under 50K</span>
-                  </button>
-                  <button
-                    class="price-preset"
-                    data-min="50000"
-                    data-max="100000"
-                  >
-                    <span data-translate="50K-1L">50K-1L</span>
-                  </button>
-                  <button
-                    class="price-preset"
-                    data-min="100000"
-                    data-max="200000"
-                  >
-                    <span data-translate="1L-2L">1L-2L</span>
-                  </button>
-                  <button
-                    class="price-preset"
-                    data-min="200000"
-                    data-max="500000"
-                  >
-                    <span data-translate="2L-5L">2L-5L</span>
-                  </button>
-                  <button class="price-preset" data-min="500000">
-                    <span data-translate="5L+">5L+</span>
-                  </button>
-                </div>
-                <div class="price-range-inputs">
-                  <div class="range-input">
-                    <label for="min-price-mobile">Min</label>
-                    <input
-                      type="number"
-                      id="min-price-mobile"
-                      placeholder="Min"
-                    />
-                  </div>
-                  <div class="range-input">
-                    <label for="max-price-mobile">Max</label>
-                    <input
-                      type="number"
-                      id="max-price-mobile"
-                      placeholder="Max"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div class="mobile-filter-group">
-                <h4 data-translate="Brand">Brand</h4>
-                <div class="mobile-brand-options" id="brand-dropdown-mobile">
-                  <button class="filter-option" data-brand="Royal Enfield">
-                    Royal Enfield
-                  </button>
-                  <button class="filter-option" data-brand="Bajaj">
-                    Bajaj
-                  </button>
-                  <button class="filter-option" data-brand="Hero">Hero</button>
-                  <button class="filter-option" data-brand="Yamaha">
-                    Yamaha
-                  </button>
-                  <button class="filter-option" data-brand="KTM">KTM</button>
-                  <button class="filter-option" data-brand="TVS">TVS</button>
-                  <button class="filter-option" data-brand="Honda">
-                    Honda
-                  </button>
-                  <button class="filter-option" data-brand="Suzuki">
-                    Suzuki
-                  </button>
-                  <button class="filter-option" data-brand="Jawa">Jawa</button>
-                  <button class="filter-option" data-brand="BMW Motorrad">
-                    BMW
-                  </button>
-                  <button class="filter-option" data-brand="Harley-Davidson">
-                    Harley
-                  </button>
-                  <button class="filter-option" data-brand="Kawasaki">
-                    Kawasaki
-                  </button>
-                </div>
-              </div>
-
-              <div class="mobile-filter-group">
-                <h4 data-translate="Year">Year</h4>
-                <div class="year-range">
-                  <div class="range-values">
-                    <span id="year-min-value-mobile">2015</span> -
-                    <span id="year-max-value-mobile">2024</span>
-                  </div>
-                  <div class="range-sliders">
-                    <input
-                      type="range"
-                      id="year-min-mobile"
-                      min="2000"
-                      max="2024"
-                      value="2015"
-                    />
-                    <input
-                      type="range"
-                      id="year-max-mobile"
-                      min="2000"
-                      max="2024"
-                      value="2024"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div class="mobile-filter-group">
-                <h4 data-translate="KM Driven">KM Driven</h4>
-                <div class="km-range">
-                  <div class="range-values">
-                    <span id="km-min-value-mobile">0</span> -
-                    <span id="km-max-value-mobile">50,000</span> km
-                  </div>
-                  <div class="range-sliders">
-                    <input
-                      type="range"
-                      id="km-min-mobile"
-                      min="0"
-                      max="100000"
-                      value="0"
-                      step="1000"
-                    />
-                    <input
-                      type="range"
-                      id="km-max-mobile"
-                      min="0"
-                      max="100000"
-                      value="50000"
-                      step="1000"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div class="mobile-filter-group">
-                <h4 data-translate="Ownership">Ownership</h4>
-                <div
-                  class="mobile-ownership-options"
-                  id="owner-dropdown-mobile"
-                >
-                  <button class="filter-option" data-owner="1">
-                    <span data-translate="1st Owner">1st Owner</span>
-                  </button>
-                  <button class="filter-option" data-owner="2">
-                    <span data-translate="2nd Owner">2nd Owner</span>
-                  </button>
-                  <button class="filter-option" data-owner="3">
-                    <span data-translate="3+ Owner">3+ Owner</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="mobile-filter-group">
-                <h4 data-translate="Fuel Type">Fuel Type</h4>
-                <div class="mobile-fuel-options" id="fuel-dropdown-mobile">
-                  <button class="filter-option" data-fuel="Petrol">
-                    <span data-translate="Petrol">Petrol</span>
-                  </button>
-                  <button class="filter-option" data-fuel="Electric">
-                    <span data-translate="Electric">Electric</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="mobile-filter-actions">
-                <button class="reset-filters-btn" data-translate="Reset">
-                  Reset
-                </button>
-                <button class="apply-filters-btn" data-translate="Apply">
-                  Apply
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="bike-grid-container">
+          <div class="car-grid-container">
             <div class="section-header">
               <div class="search-container">
                 <div class="search-box">
                   <input
                     type="text"
                     id="inventory-search"
-                    placeholder="Search bikes by brand or model..."
+                    placeholder="Search Cars by brand or model..."
                   />
                   <button id="search-btn"><i class="fas fa-search"></i></button>
                 </div>
@@ -524,83 +401,130 @@
                   </div>
                 </div>
               </div>
-              <h2 id="filtered-count">0 Bikes Available</h2>
+              <h2 id="filtered-count">0 Cars Available</h2>
             </div>
             <div class="brand-logos-container">
               <div class="brand-logos">
-                <div class="brand-logo" data-brand="Royal Enfield">
-                  <img src="./assets/images/relogo.png" alt="Royal Enfield" />
-                </div>
-                <div class="brand-logo" data-brand="Bajaj">
+                <div class="brand-logo" data-brand="Audi">
                   <img
-                    src="https://static.vecteezy.com/system/resources/previews/019/766/250/non_2x/bajaj-logo-bajaj-icon-transparent-free-png.png"
-                    alt="Bajaj"
+                    src="https://images.seeklogo.com/logo-png/1/2/audi-logo-png_seeklogo-13435.png"
+                    alt="Audi"
                   />
                 </div>
-                <div class="brand-logo" data-brand="Hero">
+                <div class="brand-logo" data-brand="Chevrolet">
                   <img
-                    src="https://brandeps.com/logo-download/H/Hero-MotoCorp-logo-01.png"
-                    alt="Hero"
+                    src="https://brandlogos.net/wp-content/uploads/2021/12/chevrolet-brandlogo.net_.png"
+                    alt="Chevrolet"
                   />
                 </div>
-                <div class="brand-logo" data-brand="Yamaha">
+                <div class="brand-logo" data-brand="BMW">
                   <img
-                    src="https://brandlogos.net/wp-content/uploads/2014/10/yamaha_3d-logo_brandlogos.net_iwtkb.png"
-                    alt="Yamaha"
+                    src="https://pngimg.com/uploads/bmw_logo/bmw_logo_PNG19707.png"
+                    alt="BMW"
                   />
                 </div>
-                <div class="brand-logo" data-brand="KTM">
+                <div class="brand-logo" data-brand="Chrysler">
                   <img
-                    src="https://download.logo.wine/logo/KTM/KTM-Logo.wine.png"
-                    alt="KTM"
+                    src="https://cdn.freebiesupply.com/logos/large/2x/chrysler-2-logo-png-transparent.png"
+                    alt="Chrysler"
                   />
                 </div>
-                <div class="brand-logo" data-brand="TVS">
+                <div class="brand-logo" data-brand="Ford">
                   <img
-                    src="https://download.logo.wine/logo/TVS_Motor_Company/TVS_Motor_Company-Logo.wine.png"
-                    alt="TVS"
+                    src="https://brandlogos.net/wp-content/uploads/2014/07/ford-logo.png"
+                    alt="Ford"
                   />
                 </div>
                 <div class="brand-logo" data-brand="Honda">
                   <img
-                    src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Honda_Logo.svg"
+                    src="https://cdn.pixabay.com/photo/2016/08/15/18/18/honda-1596081_640.png"
                     alt="Honda"
                   />
                 </div>
-                <div class="brand-logo" data-brand="Suzuki">
+                <div class="brand-logo" data-brand="Hyundai">
                   <img
-                    src="https://images.seeklogo.com/logo-png/13/2/suzuki-logo-png_seeklogo-134277.png"
-                    alt="Suzuki"
+                    src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyODdqbXN0eTcxNWZjeWZzYjR5OTBzODVxa2NzYW94em1rNGpvdmdoYyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/e5kMlujdIrxSCVMF65/source.gif"
+                    alt="Hyundai"
                   />
                 </div>
-                <div class="brand-logo" data-brand="Jawa">
+                <div class="brand-logo" data-brand="Jeep">
                   <img
-                    src="https://1000logos.net/wp-content/uploads/2021/04/Jawa-logo.png"
-                    alt="Jawa"
+                    src="https://i.pinimg.com/originals/30/22/ae/3022ae00646508dcccb234227c141ba3.gif"
+                    alt="Jeep"
                   />
                 </div>
-                <div class="brand-logo" data-brand="BMW Motorrad">
+                <div class="brand-logo" data-brand="Jaguar">
                   <img
-                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/1200px-BMW.svg.png"
-                    alt="BMW"
+                    src="https://media4.giphy.com/avatars/jaguarrussia/BGXiUOjrFWxC.gif"
+                    alt="Jaguar"
                   />
                 </div>
-                <div class="brand-logo" data-brand="Harley-Davidson">
+                <div class="brand-logo" data-brand="Kia">
                   <img
-                    src="https://images.seeklogo.com/logo-png/21/2/harley-davidson-logo-png_seeklogo-216797.png"
-                    alt="Harley"
+                    src="https://media2.giphy.com/media/gRism8S8DBRWAiAroL/source.gif"
+                    alt="Kia"
                   />
                 </div>
-
-                <div class="brand-logo" data-brand="Kawasaki">
+                <div class="brand-logo" data-brand="Land Rover">
                   <img
-                    src="https://animationvisarts.com/wp-content/uploads/2023/11/image-16-1030x521.png"
-                    alt="Kawasaki"
+                    src="https://car-logos.b-cdn.net/wp-content/uploads/2023/04/land-rover-logo-1986-present-scaled.webp"
+                    alt="Land Rover"
                   />
+                </div>
+                <div class="brand-logo" data-brand="Lexus">
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d1/Lexus_division_emblem.svg/2560px-Lexus_division_emblem.svg.png"
+                    alt="Lexus"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Mercedes-Benz">
+                  <img
+                    src="https://images.seeklogo.com/logo-png/9/2/mercedes-benz-logo-png_seeklogo-91082.png"
+                    alt="Mercedes-Benz"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Mitsubishi">
+                  <img
+                    src="https://images.seeklogo.com/logo-png/24/2/mitsubishi-motors-logo-png_seeklogo-247139.png"
+                    alt="Mitsubishi"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Mazda">
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/en/thumb/1/18/Mazda_logo_with_emblem.svg/250px-Mazda_logo_with_emblem.svg.png"
+                    alt="Mazda"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Nissan">
+                  <img
+                    src="https://cdn.freebiesupply.com/logos/large/2x/nissan-6-logo-png-transparent.png"
+                    alt="Nissan"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Porsche">
+                  <img
+                    src="https://brandlogos.net/wp-content/uploads/2021/10/porsche-logo-300x300.png"
+                    alt="Porsche"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Toyota">
+                  <img
+                    src="https://cdn.freebiesupply.com/logos/thumbs/2x/toyota-logo.png"
+                    alt="Toyota"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Volkswagen">
+                  <img
+                    src="https://upload.wikimedia.org/wikinews/en/d/d3/Volkswagen_logo.png"
+                    alt="Volkswagen"
+                  />
+                </div>
+                <div class="brand-logo" data-brand="Volvo">
+                  <img src="https://pngimg.com/d/volvo_PNG64.png" alt="Volvo" />
                 </div>
               </div>
             </div>
-            <div class="bike-grid"></div>
+            <div class="car-grid"></div>
           </div>
         </div>
       </section>
@@ -613,16 +537,16 @@
             <img
               src="./assets/logo2.svg"
               style="width: 50px"
-              alt="Bike Builders Logo"
+              alt="Alfa Motors World Logo"
             />
           </div>
-          <p>Bringing the future of bike riding to you today.</p>
+          <p>Bringing the future of Car riding to you today.</p>
           <div class="social-icons">
             <a href="https://www.facebook.com/share/1Ao18FYX8e/"
               ><i class="fa-brands fa-facebook-f" style="color: #0400ff"></i
             ></a>
             <a
-              href="https://www.instagram.com/bikebuilders41?igsh=ZDk5M3NxdmI1Ymhp"
+              href="https://www.instagram.com/Carbuilders41?igsh=ZDk5M3NxdmI1Ymhp"
               aria-label="Visit our Instagram profile"
               ><img
                 src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
@@ -634,7 +558,7 @@
               ><i class="fa-brands fa-whatsapp" style="color: #00a841"></i
             ></a>
             <a
-              href="https://youtube.com/@bikebuilders-vo2nm?feature=shared"
+              href="https://youtube.com/@Carbuilders-vo2nm?feature=shared"
               aria-label="Watch on Youtube"
               ><i class="fa-brands fa-youtube" style="color: #fa0000"></i
             ></a>
@@ -644,29 +568,27 @@
           <h3>Quick Links</h3>
           <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="inventory.html">Buy Bike</a></li>
-            <li><a href="sell.html">Sell Your Bike</a></li>
+            <li><a href="inventory.html">Buy Car</a></li>
+            <li><a href="sell.html">Sell Your Car</a></li>
             <li><a href="about.html">About Us</a></li>
-            <li>
-              <a href="./updates.html" data-translate="Updates">Updates</a>
-            </li>
+            <li><a href="#" data-translate="Updates">Updates</a></li>
             <li><a href="contact.html" data-translate="Contact">Contact</a></li>
           </ul>
         </div>
         <div class="footer-section">
           <h3>Contact Us</h3>
           <p>
-            <i class="fas fa-map-marker-alt"></i> Rambag Chowk, Rambag Road
-            Kabristaan k bagal me, Gaushala Chowk Mandir , Muzaffarpur, Bihar
-            842002
+            <i class="fas fa-map-marker-alt"></i> No 97, 2, Bannerghatta Rd,
+            opposite to D-Mart, Bohra Layout, Gottigere, Bengaluru, Karnataka
+            560083
           </p>
           <span itemprop="telephone"
-            >+91 8210283582 /  9835844897</span
+            >+91 8210283582 / 7564987167 / 9825944897</span
           >
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2023 Bike Builders. All rights reserved.</p>
+        <p>&copy; 2023 Alfa Motors World. All rights reserved.</p>
         <a href="www.pixelatenest.com" style="color: #a9a9a9"
           >Designed By Pixelate Nest</a
         >
@@ -677,17 +599,17 @@
       document.addEventListener("DOMContentLoaded", function () {
         const translations = {
           en: {
-            "Bike Builders | Premium Pre-Owned Motorcycles in India":
-              "Bike Builders | Premium Pre-Owned Motorcycles in India",
+            "Alfa Motors World | Premium Pre-Owned Motorcycles in India":
+              "Alfa Motors World | Premium Pre-Owned Motorcycles in India",
             Home: "Home",
             Updates: "Updates",
-            "Buy Bike": "Buy Bike",
-            "Sell Your Bike": "Sell Your Bike",
+            "Buy Car": "Buy Car",
+            "Sell Your Car": "Sell Your Car",
             "About Us": "About Us",
             Contact: "Contact",
             "Get the Quote": "Get the Quote",
             Filters: "Filters",
-            "All Bikes": "All Bikes",
+            "All Cars": "All Cars",
             Price: "Price",
             Brand: "Brand",
             Year: "Year",
@@ -712,7 +634,7 @@
             Electric: "Electric",
             "Showing results for:": "Showing results for:",
             "Clear search": "Clear search",
-            "Bikes Available": "Bikes Available",
+            "Cars Available": "Cars Available",
             "Fuel Type": "Fuel Type",
             "Sort: Default": "Sort: Default",
             "Price: Low to High": "Price: Low to High",
@@ -723,17 +645,17 @@
             "50K-1L": "50K-1L",
           },
           hi: {
-            "Bike Builders | Premium Pre-Owned Motorcycles in India":
+            "Alfa Motors World | Premium Pre-Owned Motorcycles in India":
               "बाइक बिल्डर्स | भारत में प्रीमियम सेकेंड हैंड बाइक्स",
             Home: "होम",
             Updates: "अपडेट्स",
-            "Buy Bike": "बाइक खरीदें",
-            "Sell Your Bike": "बाइक बेचें",
+            "Buy Car": "बाइक खरीदें",
+            "Sell Your Car": "बाइक बेचें",
             "About Us": "हमारे बारे में",
             Contact: "संपर्क करें",
             "Get the Quote": "कीमत पता करें",
             Filters: "फिल्टर",
-            "All Bikes": "सभी बाइक",
+            "All Cars": "सभी बाइक",
             Price: "कीमत",
             Brand: "ब्रांड",
             Year: "वर्ष",
@@ -758,7 +680,7 @@
             Electric: "इलेक्ट्रिक",
             "Showing results for:": "खोज परिणाम:",
             "Clear search": "खोज साफ करें",
-            "Bikes Available": "बाइक उपलब्ध",
+            "Cars Available": "बाइक उपलब्ध",
             "Fuel Type": "ईंधन प्रकार",
             "Sort: Default": "क्रम: डिफ़ॉल्ट",
             "Price: Low to High": "कीमत: कम से ज्यादा",
@@ -790,40 +712,52 @@
     </script>
     <script>
       document.addEventListener("DOMContentLoaded", function () {
-        let allBikes = [];
+        let allCars = [];
         let currentFilters = {
           brand: null,
           minPrice: 0,
           maxPrice: Infinity,
-          minYear: 2015,
+          minYear: 0,
           maxYear: 2024,
           minKm: 0,
-          maxKm: 50000,
+          maxKm: Infinity,
           owner: null,
           fuel: null,
         };
         let currentSort = "default"; // Declare this ONCE at the top level
 
-        function loadBikes() {
-          fetch("https://bike-builders-1.onrender.com/api/bikes")
-            .then((response) => {
-              if (!response.ok) {
-                throw new Error("Network response was not ok");
-              }
-              return response.json();
-            })
-            .then((bikes) => {
-              allBikes = bikes;
-              if (bikes.length === 0) {
-                showNoBikesMessage();
-              } else {
+        function loadCars() {
+          fetch("http://localhost:2500/api/cars")
+            .then((response) => response.json())
+            .then((data) => {
+              console.log("Loaded cars data:", data); // Inspect the data structure
+              if (data.success && Array.isArray(data.data)) {
+                allCars = data.data.map((car) => ({
+                  ...car,
+                  brand: car.brand?.trim(), // Ensure brand is trimmed
+                }));
                 applyAllFilters();
               }
-            })
-            .catch((error) => {
-              console.error("Error fetching bikes:", error);
-              showErrorMessage();
             });
+        }
+
+        function showErrorMessage(message = "Failed to load cars") {
+          const carGrid = document.querySelector(".car-grid");
+          if (!carGrid) {
+            console.error("Could not find .car-grid element");
+            return;
+          }
+
+          carGrid.innerHTML = `
+    <div class="error-message" style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
+      <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: #ff6b00; margin-bottom: 20px;"></i>
+      <h3 style="color: #666; margin-bottom: 10px;">${message}</h3>
+      <p style="color: #999; margin-bottom: 20px;">Please check your connection and try again.</p>
+      <button onclick="location.reload()" style="background: #ff6b00; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+        Retry
+      </button>
+    </div>
+  `;
         }
 
         // Initialize sort dropdown function - moved to top level
@@ -863,124 +797,180 @@
             });
           });
         }
+        function initImageSliders() {
+          document.querySelectorAll(".car-slider").forEach((slider) => {
+            const images = slider.querySelector(".slider-images");
+            const dots = slider.querySelectorAll(".dot");
+            const prevBtn = slider.querySelector(".slider-prev");
+            const nextBtn = slider.querySelector(".slider-next");
+            let currentIndex = 0;
 
-        function displayBikes(bikes) {
-          const bikeGrid = document.querySelector(".bike-grid");
-          bikeGrid.innerHTML = "";
+            function showSlide(index) {
+              images.style.transform = `translateX(-${index * 100}%)`;
+              dots.forEach((dot) => dot.classList.remove("active"));
+              dots[index].classList.add("active");
+              currentIndex = index;
+            }
 
-          if (bikes.length === 0) {
-            showNoBikesMessage();
+            // Initialize first slide
+            showSlide(0);
+
+            dots.forEach((dot) => {
+              dot.addEventListener("click", () => {
+                showSlide(parseInt(dot.dataset.index));
+              });
+            });
+
+            prevBtn.addEventListener("click", () => {
+              const newIndex = (currentIndex - 1 + dots.length) % dots.length;
+              showSlide(newIndex);
+            });
+
+            nextBtn.addEventListener("click", () => {
+              const newIndex = (currentIndex + 1) % dots.length;
+              showSlide(newIndex);
+            });
+          });
+        }
+
+        function displayCars(cars) {
+          const carGrid = document.querySelector(".car-grid");
+          if (!carGrid) {
+            console.error("Car grid element not found");
             return;
           }
 
-          bikes.forEach((bike) => {
-            const bikeCard = createBikeCard(bike);
-            bikeGrid.appendChild(bikeCard);
-          });
+          carGrid.innerHTML = "";
 
-          if (typeof $ !== "undefined") {
-            document.querySelectorAll(".bike-slider").forEach((slider) => {
-              $(slider).slick({
-                dots: true,
-                arrows: true,
-                infinite: true,
-                speed: 300,
-                slidesToShow: 1,
-                slidesToScroll: 1,
-                adaptiveHeight: true,
-              });
-            });
+          console.log("Displaying cars:", cars);
+
+          if (cars.length === 0) {
+            showNoCarsMessage();
+            return;
           }
 
-          addBikeCardClickListeners();
+          cars.forEach((car) => {
+            const carCard = createCarCard(car);
+            carGrid.appendChild(carCard);
+          });
+
+          initImageSliders();
+          addCarCardClickListeners();
         }
 
-        // Create individual bike card
-        function createBikeCard(bike) {
-          const bikeCard = document.createElement("div");
-          bikeCard.className = "bike-card";
+        function createCarCard(car) {
+          const carCard = document.createElement("div");
+          carCard.className = "car-card";
 
-          // Set data attributes
-          bikeCard.dataset.brand = bike.brand || "";
-          bikeCard.dataset.price = bike.price || 0;
-          bikeCard.dataset.year = bike.modelYear || new Date().getFullYear();
-          bikeCard.dataset.km = bike.kmDriven || 0;
-          bikeCard.dataset.emiAmount = bike.emiAmount || 0;
-          bikeCard.dataset.owner = bike.ownership || "1";
-          bikeCard.dataset.fuel = bike.fuelType || "Petrol";
-
-          // Store bike data for popup
-          bikeCard.dataset.bikeData = JSON.stringify(bike);
+          // Set data attributes for filtering
+          carCard.dataset.brand = car.brand || "";
+          carCard.dataset.price = car.price || 0;
+          carCard.dataset.year = car.modelYear || new Date().getFullYear();
+          carCard.dataset.km = car.kmDriven || 0;
+          carCard.dataset.owner = car.ownership || "1";
+          carCard.dataset.fuel = car.fuelType || "Petrol";
 
           const statusClass =
-            bike.status === "Available"
+            car.status === "Available"
               ? "status-available"
-              : bike.status === "Sold Out"
+              : car.status === "Sold Out"
               ? "status-sold"
-              : bike.status === "Coming Soon"
+              : car.status === "Coming Soon"
               ? "status-coming-soon"
               : "status-available";
 
-          // Get non-empty image URLs
-          const images = (bike.imageUrl || []).filter(
-            (url) => url && url.trim() !== ""
-          );
-          if (images.length === 0) {
-            images.push("https://via.placeholder.com/300?text=No+Image");
+          // Create image slider if multiple images exist
+          let imageHTML = "";
+          if (car.images && car.images.length > 0) {
+            if (car.images.length > 1) {
+              // Multiple images - create slider
+              imageHTML = `
+        <div class="car-slider">
+          <div class="slider-images">
+            ${car.images
+              .map(
+                (img) => `
+              <img src="${img}" 
+                   alt="${car.brand} ${car.model}"
+                   onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+            `
+              )
+              .join("")}
+          </div>
+          <div class="slider-dots">
+            ${car.images
+              .map(
+                (_, index) => `
+              <span class="dot" data-index="${index}"></span>
+            `
+              )
+              .join("")}
+          </div>
+          <button class="slider-prev">&lt;</button>
+          <button class="slider-next">&gt;</button>
+        </div>
+      `;
+            } else {
+              // Single image
+              imageHTML = `
+        <img src="${car.images[0]}" 
+             alt="${car.brand} ${car.model}"
+             onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+      `;
+            }
+          } else {
+            // No images
+            imageHTML = `
+      <img src="https://via.placeholder.com/300x200?text=No+Image" 
+           alt="${car.brand} ${car.model}">
+    `;
           }
 
-          bikeCard.innerHTML = `
+          carCard.innerHTML = `
     <div class="image-container">
-      <div class="status-badge ${statusClass}">${bike.status}</div>
-      <div class="bike-slider">
-        ${images
-          .map(
-            (img) => `
-          <div class="slide">
-            <img src="${img}" alt="${bike.brand} ${bike.model}" loading="lazy">
-          </div>
-        `
-          )
-          .join("")}
-      </div>
-      
+      ${imageHTML}
+      <div class="status-badge ${statusClass}">${
+            car.status || "Available"
+          }</div>
     </div>
     <div class="card-content">
-      <h3>${bike.brand} ${bike.model}</h3>
-      <span class="model">${bike.modelYear} Model</span>
+      <h3>${car.brand || "Unknown Brand"} ${car.model || "Unknown Model"}</h3>
+      <span class="model">${
+        car.modelYear || new Date().getFullYear()
+      } Model</span>
       <div class="details">
         <div class="detail-item">
           <i class="fas fa-tachometer-alt"></i>
-          <span>${(bike.kmDriven || 0).toLocaleString()} km</span>
+          <span>${(car.kmDriven || 0).toLocaleString()} km</span>
         </div>
         <div class="detail-item">
           <i class="fas fa-user"></i>
-          <span>${formatOwnership(bike.ownership || "1")}</span>
+          <span>${formatOwnership(car.ownership || "1")}</span>
         </div>
         <div class="detail-item">
           <i class="fas fa-gas-pump"></i>
-          <span>${bike.fuelType || "Petrol"}</span>
+          <span>${car.fuelType || "Petrol"}</span>
         </div>
         <div class="detail-item">
           <i class="fas fa-calendar-alt"></i>
-          <span>${formatAge(bike.daysOld || 0)}</span>
+          <span>${formatAge(car.daysOld || 0)}</span>
         </div>
       </div>
       <div class="price-container">
-        <div class="price">₹${(bike.price || 0).toLocaleString()}</div>
+        <div class="price">₹${(car.price || 0).toLocaleString()}</div>
         <div class="emi">Down: ₹${(
-          bike.downPayment || 0
-        ).toLocaleString()} | EMI: ₹${(
-            bike.emiAmount || 0
+          car.downPayment || 0
+        ).toLocaleString()} | EMI: ₹${Math.round(
+            ((car.price || 0) - (car.downPayment || 0)) / 36
           ).toLocaleString()}/month</div>
         <div class="button-group">
           <button class="contact-btn" ${
-            bike.status !== "Available" ? "disabled" : ""
+            car.status !== "Available" ? "disabled" : ""
           }>
-            Book Now
+            Contact Seller
           </button>
           <button class="view-details-btn" ${
-            bike.status !== "Available" ? "disabled" : ""
+            car.status !== "Available" ? "disabled" : ""
           }>
             View Details
           </button>
@@ -988,115 +978,154 @@
       </div>
     </div>
   `;
-          return bikeCard;
+          return carCard;
         }
 
         // Helper function to format ownership
         function formatOwnership(owner) {
-          if (owner === "1") return "1st Owner";
-          if (owner === "2") return "2nd Owner";
-          if (owner === "3") return "3+ Owner";
+          if (owner === "1" || owner.includes("1st")) return "1st Owner";
+          if (owner === "2" || owner.includes("2nd")) return "2nd Owner";
+          if (owner === "3" || owner.includes("3+") || owner.includes("3rd"))
+            return "3+ Owner";
           return owner;
         }
 
-        function addBikeCardClickListeners() {
-          document.querySelectorAll(".bike-card").forEach((card) => {
+        function addCarCardClickListeners() {
+          document.querySelectorAll(".car-card").forEach((card) => {
             const viewDetailsBtn = card.querySelector(".view-details-btn");
             const contactBtn = card.querySelector(".contact-btn");
 
             if (viewDetailsBtn && !viewDetailsBtn.disabled) {
               viewDetailsBtn.addEventListener("click", (e) => {
                 e.stopPropagation();
-                const bikeData = JSON.parse(card.dataset.bikeData);
-                showBikePopup(bikeData);
+                const CarData = JSON.parse(card.dataset.CarData);
+                showCarPopup(CarData);
               });
             }
 
             if (contactBtn && !contactBtn.disabled) {
               contactBtn.addEventListener("click", (e) => {
                 e.stopPropagation();
-                const bikeData = JSON.parse(card.dataset.bikeData);
-                window.location.href = `book.html?bikeId=${bikeData._id}`;
+                window.location.href = "contact.html";
               });
             }
           });
         }
 
-        // Show bike details popup
-        function showBikePopup(bike) {
-          const popup = document.querySelector(".bike-popup-overlay");
+        // Show Car details popup
+        function showCarPopup(car) {
+          const popup = document.querySelector(".car-popup-overlay");
+          const imagesContainer = document.getElementById("popup-car-images");
+          const dotsContainer = document.querySelector(".popup-slider-dots");
 
-          // Get non-empty image URLs
-          const images = (bike.imageUrl || []).filter(
-            (url) => url && url.trim() !== ""
-          );
-          if (images.length === 0) {
-            images.push("https://via.placeholder.com/600x400?text=No+Image");
+          // Clear previous images and dots
+          imagesContainer.innerHTML = "";
+          dotsContainer.innerHTML = "";
+
+          // Add images to slider
+          if (car.images && car.images.length > 0) {
+            car.images.forEach((img, index) => {
+              const imgElement = document.createElement("img");
+              imgElement.src = img;
+              imgElement.alt = `${car.brand} ${car.model}`;
+              imgElement.onerror = function () {
+                this.src = "https://via.placeholder.com/600x400?text=No+Image";
+              };
+              imagesContainer.appendChild(imgElement);
+
+              // Add dot for this image
+              const dot = document.createElement("span");
+              dot.className = "popup-dot";
+              dot.dataset.index = index;
+              dotsContainer.appendChild(dot);
+            });
+          } else {
+            // Add default image if no images
+            const imgElement = document.createElement("img");
+            imgElement.src =
+              "https://via.placeholder.com/600x400?text=No+Image";
+            imgElement.alt = `${car.brand} ${car.model}`;
+            imagesContainer.appendChild(imgElement);
           }
 
-          // Populate popup with bike data
+          // Initialize popup slider
+          initPopupSlider();
+          initPopupClose();
+
+          // Populate other car details
           document.getElementById(
-            "popup-bike-title"
-          ).textContent = `${bike.brand} ${bike.model}`;
+            "popup-car-title"
+          ).textContent = `${car.brand} ${car.model}`;
           document.getElementById(
-            "popup-bike-model"
-          ).textContent = `${bike.modelYear} Model`;
-          document.getElementById("popup-bike-km").textContent = `${(
-            bike.kmDriven || 0
+            "popup-car-model"
+          ).textContent = `${car.modelYear} Model`;
+          document.getElementById("popup-car-km").textContent = `${(
+            car.kmDriven || 0
           ).toLocaleString()} km`;
-          document.getElementById("popup-bike-owner").textContent =
-            formatOwnership(bike.ownership || "1");
-          document.getElementById("popup-bike-fuel").textContent =
-            bike.fuelType || "Petrol";
-          document.getElementById("popup-bike-age").textContent = formatAge(
-            bike.daysOld || 0
+          document.getElementById("popup-car-owner").textContent =
+            formatOwnership(car.ownership || "1");
+          document.getElementById("popup-car-fuel").textContent =
+            car.fuelType || "Petrol";
+          document.getElementById("popup-car-age").textContent = formatAge(
+            car.daysOld || 0
           );
-          document.getElementById("popup-bike-price").textContent = `₹${(
-            bike.price || 0
+          document.getElementById("popup-car-price").textContent = `₹${(
+            car.price || 0
           ).toLocaleString()}`;
-          document.getElementById("popup-bike-emi").textContent = `Down: ₹${(
-            bike.downPayment || 0
+          document.getElementById("popup-car-emi").textContent = `Down: ₹${(
+            car.downPayment || 0
           ).toLocaleString()} | EMI: ₹${Math.round(
-            ((bike.price || 0) - (bike.downPayment || 0)) / 36
+            ((car.price || 0) - (car.downPayment || 0)) / 36
           ).toLocaleString()}/month`;
-
-          // Create slider HTML
-          const sliderContainer = document.querySelector(
-            ".popup-image-container"
-          );
-          sliderContainer.innerHTML = `
-    <div class="popup-slider">
-      ${images
-        .map(
-          (img) => `
-        <div class="slide">
-          <img src="${img}" alt="${bike.brand} ${bike.model}">
-        </div>
-      `
-        )
-        .join("")}
-    </div>
-  `;
-
-          // Initialize slider
-          $(".popup-slider").slick({
-            dots: true,
-            arrows: true,
-            infinite: true,
-            speed: 300,
-            slidesToShow: 1,
-            slidesToScroll: 1,
-            adaptiveHeight: true,
-          });
 
           // Show popup
           popup.classList.add("active");
           document.body.style.overflow = "hidden";
         }
 
+        function initPopupSlider() {
+          const slider = document.querySelector(".popup-slider");
+          if (!slider) return;
+
+          const images = slider.querySelector(".popup-slider-images");
+          const dots = slider.querySelectorAll(".popup-dot");
+          const prevBtn = slider.querySelector(".popup-slider-prev");
+          const nextBtn = slider.querySelector(".popup-slider-next");
+          let currentIndex = 0;
+
+          function showSlide(index) {
+            images.style.transform = `translateX(-${index * 100}%)`;
+            dots.forEach((dot) => dot.classList.remove("active"));
+            if (dots[index]) dots[index].classList.add("active");
+            currentIndex = index;
+          }
+
+          // Initialize first slide
+          showSlide(0);
+
+          // Dot click event
+          dots.forEach((dot) => {
+            dot.addEventListener("click", () => {
+              showSlide(parseInt(dot.dataset.index));
+            });
+          });
+
+          // Previous button
+          prevBtn.addEventListener("click", () => {
+            const newIndex = (currentIndex - 1 + dots.length) % dots.length;
+            showSlide(newIndex);
+          });
+
+          // Next button
+          nextBtn.addEventListener("click", () => {
+            const newIndex = (currentIndex + 1) % dots.length;
+            showSlide(newIndex);
+          });
+        }
+
         // Close popup functionality
         function initPopupClose() {
-          const popup = document.querySelector(".bike-popup-overlay");
+          const popup = document.querySelector(".car-popup-overlay");
           const closeBtn = document.querySelector(".close-popup");
 
           closeBtn.addEventListener("click", closePopup);
@@ -1115,30 +1144,30 @@
         }
 
         function closePopup() {
-          const popup = document.querySelector(".bike-popup-overlay");
+          const popup = document.querySelector(".car-popup-overlay");
           popup.classList.remove("active");
           document.body.style.overflow = "";
         }
 
-        // Show no bikes message
-        function showNoBikesMessage() {
-          const bikeGrid = document.querySelector(".bike-grid");
-          bikeGrid.innerHTML = `
-      <div class="no-bikes-message" style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
+        // Show no Cars message
+        function showNoCarsMessage() {
+          const CarGrid = document.querySelector(".car-grid");
+          CarGrid.innerHTML = `
+      <div class="no-Cars-message" style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
         <i class="fas fa-motorcycle" style="font-size: 4rem; color: #ccc; margin-bottom: 20px;"></i>
-        <h3 style="color: #666; margin-bottom: 10px;">No Bikes Available</h3>
-        <p style="color: #999;">New bikes coming soon! Check back later.</p>
+        <h3 style="color: #666; margin-bottom: 10px;">No Cars Available</h3>
+        <p style="color: #999;">New Cars coming soon! Check back later.</p>
       </div>
     `;
         }
 
         // Show error message
         function showErrorMessage() {
-          const bikeGrid = document.querySelector(".bike-grid");
-          bikeGrid.innerHTML = `
+          const CarGrid = document.querySelector(".car-grid");
+          CarGrid.innerHTML = `
       <div class="error-message" style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
         <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: #ff6b00; margin-bottom: 20px;"></i>
-        <h3 style="color: #666; margin-bottom: 10px;">Failed to Load Bikes</h3>
+        <h3 style="color: #666; margin-bottom: 10px;">Failed to Load Cars</h3>
         <p style="color: #999; margin-bottom: 20px;">Please check your connection and try again.</p>
         <button onclick="location.reload()" style="background: #ff6b00; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
           Retry
@@ -1147,10 +1176,10 @@
     `;
         }
 
-        // Update bike count
-        function updateBikeCount(count) {
+        // Update Car count
+        function updateCarCount(count) {
           document.getElementById("filtered-count").textContent = `${count} ${
-            count === 1 ? "Bike" : "Bikes"
+            count === 1 ? "Car" : "Cars"
           } Available`;
         }
 
@@ -1176,11 +1205,11 @@
                 btn.classList.remove("active");
               });
 
-              // If "All Bikes" was clicked
+              // If "All Cars" was clicked
               if (filterType === "all") {
                 resetFilters();
-                displayBikes(allBikes);
-                updateBikeCount(allBikes.length);
+                displayCars(allCars);
+                updateCarCount(allCars.length);
                 return;
               }
 
@@ -1221,30 +1250,34 @@
         }
 
         function initBrandLogos() {
-          document.querySelectorAll(".brand-logo").forEach((logo) => {
-            logo.addEventListener("click", function () {
-              const brand = this.dataset.brand;
-              currentFilters.brand = brand;
+  document.querySelectorAll(".brand-logo").forEach((logo) => {
+    logo.addEventListener("click", function() {
+      const brand = this.dataset.brand;
+      
+      // Toggle brand filter
+      if (currentFilters.brand === brand) {
+        currentFilters.brand = null;
+        this.classList.remove("active");
+      } else {
+        currentFilters.brand = brand;
+        
+        // Update active state
+        document.querySelectorAll(".brand-logo").forEach(l => l.classList.remove("active"));
+        this.classList.add("active");
+      }
 
-              // Clear any existing search term from URL
-              if (window.location.search.includes("search=")) {
-                window.history.pushState({}, "", "inventory.html");
-              }
-
-              applyAllFilters();
-
-              // Update UI
-              document.querySelectorAll(".brand-logo").forEach((l) => {
-                l.classList.remove("active");
-              });
-              this.classList.add("active");
-
-              // Update brand filter button text
-              const brandBtn = document.querySelector('[data-filter="brand"]');
-              brandBtn.innerHTML = `${brand} <i class="fas fa-chevron-down"></i>`;
-            });
-          });
-        }
+      // Update UI and apply filters
+      const brandBtn = document.querySelector('[data-filter="brand"]');
+      if (brandBtn) {
+        brandBtn.innerHTML = currentFilters.brand 
+          ? `${brand} <i class="fas fa-chevron-down"></i>`
+          : `Brand <i class="fas fa-chevron-down"></i>`;
+      }
+      
+      applyAllFilters();
+    });
+  });
+}
 
         // Price filter
         function initPriceFilter() {
@@ -1654,6 +1687,65 @@
               });
             });
         }
+        
+// Theme Toggle Functionality
+function initializeThemeToggle() {
+  const darkModeToggle = document.getElementById("darkModeToggle");
+  // Only one toggle on desktop for this page
+  const mobileDarkModeToggle = null;
+
+  // Check for saved user preference or system preference
+  function checkDarkModePreference() {
+    const savedTheme = localStorage.getItem("theme");
+    const systemPrefersDark =
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+      document.body.classList.add("dark-mode");
+      if (darkModeToggle) darkModeToggle.checked = true;
+    } else {
+      document.body.classList.remove("dark-mode");
+      if (darkModeToggle) darkModeToggle.checked = false;
+    }
+  }
+
+  // Initialize dark mode
+  checkDarkModePreference();
+
+  // Desktop toggle
+  if (darkModeToggle) {
+    darkModeToggle.addEventListener("change", function () {
+      if (this.checked) {
+        document.body.classList.add("dark-mode");
+        localStorage.setItem("theme", "dark");
+      } else {
+        document.body.classList.remove("dark-mode");
+        localStorage.setItem("theme", "light");
+      }
+    });
+  }
+
+  // Mobile toggle
+  // No mobile toggle for this page
+
+  // Watch for system theme changes
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", (e) => {
+      const newColorScheme = e.matches ? "dark" : "light";
+      if (!localStorage.getItem("theme")) {
+        // Only if user hasn't set a preference
+        if (newColorScheme === "dark") {
+          document.body.classList.add("dark-mode");
+          if (darkModeToggle) darkModeToggle.checked = true;
+        } else {
+          document.body.classList.remove("dark-mode");
+          if (darkModeToggle) darkModeToggle.checked = false;
+        }
+      }
+    });
+}
 
         function getSearchParam() {
           const urlParams = new URLSearchParams(window.location.search);
@@ -1661,131 +1753,81 @@
         }
 
         function applyAllFilters() {
-          if (!allBikes || !Array.isArray(allBikes)) {
-            console.warn("allBikes is not ready or not an array:", allBikes);
-            if (!allBikes) {
-              allBikes = [];
-            }
-            if (!Array.isArray(allBikes)) {
-              console.error(
-                "allBikes is not an array. Type:",
-                typeof allBikes,
-                "Value:",
-                allBikes
-              );
-              if (
-                allBikes &&
-                typeof allBikes === "object" &&
-                Array.isArray(allBikes.bikes)
-              ) {
-                allBikes = allBikes.bikes;
-              } else {
-                allBikes = [];
-              }
-            }
-          }
+          console.log("Current filters:", currentFilters);
+          console.log("All cars:", allCars);
 
-          if (allBikes.length === 0) {
-            displayBikes([]);
-            updateBikeCount(0);
-            return;
-          }
+          const filteredCars = allCars.filter((car) => {
+            console.log("Checking car:", car);
 
-          try {
-            const searchTerm = getSearchParam().trim().toLowerCase();
+            const price = car.price || 0;
+            const year = car.modelYear || new Date().getFullYear();
+            const km = car.kmDriven || 0;
+            const brand = (car.brand || "").toLowerCase();
+            const owner = car.ownership || "";
+            const fuel = car.fuelType || "";
 
-            const filteredBikes = allBikes.filter((bike) => {
-              if (!bike || typeof bike !== "object") {
-                console.warn("Invalid bike object:", bike);
-                return false;
-              }
+            console.log(`Car ${car.brand} ${car.model}:`);
+            console.log(
+              `Year: ${year} (filter: ${currentFilters.minYear}-${currentFilters.maxYear})`
+            );
+            console.log(
+              `Price: ${price} (filter: ${currentFilters.minPrice}-${currentFilters.maxPrice})`
+            );
+            console.log(
+              `KM: ${km} (filter: ${currentFilters.minKm}-${currentFilters.maxKm})`
+            );
 
-              if (searchTerm) {
-                const brand = (bike.brand || "").toLowerCase();
-                const model = (bike.model || "").toLowerCase();
+            const priceMatch =
+              price >= currentFilters.minPrice &&
+              price <= currentFilters.maxPrice;
+            const yearMatch =
+              year >= currentFilters.minYear && year <= currentFilters.maxYear;
+            const kmMatch =
+              km >= currentFilters.minKm && km <= currentFilters.maxKm;
+            const brandMatch =
+              !currentFilters.brand ||
+              car.brand
+                .toLowerCase()
+                .includes(currentFilters.brand.toLowerCase());
+            console.log(`Brand match for ${car.brand}: ${brandMatch}`);
 
-                const searchMatch =
-                  model.includes(searchTerm) ||
-                  `${brand} ${model}`.includes(searchTerm) ||
-                  model
-                    .replace(/\s+/g, "")
-                    .includes(searchTerm.replace(/\s+/g, ""));
+            const ownerMatch =
+              !currentFilters.owner || owner.includes(currentFilters.owner);
+            const fuelMatch =
+              !currentFilters.fuel || fuel === currentFilters.fuel;
 
-                if (!searchMatch) return false;
-              }
+            const isMatch =
+              priceMatch &&
+              yearMatch &&
+              kmMatch &&
+              brandMatch &&
+              ownerMatch &&
+              fuelMatch;
+            console.log(`Car matches filters: ${isMatch}`);
 
-              const price = bike.price || 0;
-              const year = bike.modelYear || new Date().getFullYear();
-              const km = bike.kmDriven || 0;
-              const brand = (bike.brand || "").toLowerCase();
-              const owner = bike.ownership || "";
-              const fuel = bike.fuelType || "";
-              const priceMatch =
-                (!currentFilters.minPrice ||
-                  price >= currentFilters.minPrice) &&
-                (!currentFilters.maxPrice || price <= currentFilters.maxPrice);
+            return isMatch;
+          });
 
-              const yearMatch =
-                (!currentFilters.minYear || year >= currentFilters.minYear) &&
-                (!currentFilters.maxYear || year <= currentFilters.maxYear);
-
-              const kmMatch =
-                (!currentFilters.minKm || km >= currentFilters.minKm) &&
-                (!currentFilters.maxKm || km <= currentFilters.maxKm);
-
-              const brandMatch =
-                !currentFilters.brand ||
-                brand === currentFilters.brand.toLowerCase();
-
-              const ownerMatch =
-                !currentFilters.owner || owner.includes(currentFilters.owner);
-
-              const fuelMatch =
-                !currentFilters.fuel || fuel === currentFilters.fuel;
-              const statusMatch =
-                !currentFilters.status || bike.status === currentFilters.status;
-
-              return (
-                priceMatch &&
-                yearMatch &&
-                kmMatch &&
-                brandMatch &&
-                ownerMatch &&
-                fuelMatch &&
-                statusMatch
-              );
-            });
-
-            const sortedBikes = sortBikes(filteredBikes, currentSort);
-            displayBikes(sortedBikes);
-            updateBikeCount(sortedBikes.length);
-
-            if (searchTerm) {
-              showSearchTerm(searchTerm);
-            }
-          } catch (error) {
-            console.error("Error in applyAllFilters:", error);
-            displayBikes([]);
-            updateBikeCount(0);
-          }
+          console.log("Filtered cars:", filteredCars);
+          displayCars(filteredCars);
         }
 
-        function sortBikes(bikes, sortType) {
+        function sortCars(Cars, sortType) {
           switch (sortType) {
             case "price-low":
-              return [...bikes].sort((a, b) => (a.price || 0) - (b.price || 0));
+              return [...Cars].sort((a, b) => (a.price || 0) - (b.price || 0));
             case "price-high":
-              return [...bikes].sort((a, b) => (b.price || 0) - (a.price || 0));
+              return [...Cars].sort((a, b) => (b.price || 0) - (a.price || 0));
             case "year-new":
-              return [...bikes].sort(
+              return [...Cars].sort(
                 (a, b) => (b.modelYear || 0) - (a.modelYear || 0)
               );
             case "year-old":
-              return [...bikes].sort(
+              return [...Cars].sort(
                 (a, b) => (a.modelYear || 0) - (b.modelYear || 0)
               );
             default:
-              return bikes;
+              return Cars; // Default sorting (original order)
           }
         }
 
@@ -1885,12 +1927,12 @@
         }
 
         // Initialize everything
-        loadBikes();
+        loadCars();
         initFilters();
-        initPopupClose();
         initSortDropdown(); // Now this will work properly
         initSearch(); // Initialize search functionality
-        initMobileFilters(); // Add this line
+        initMobileFilters();
+        initializeThemeToggle(); // Add this line
       });
     </script>
     <script>
@@ -1908,37 +1950,15 @@
       <button class="close-btn"><i class="fas fa-times"></i></button>
       <ul class="nav-links">
         <li><a href="index.html" class="active" data-translate="Home">Home</a></li>
-        <li><a href="inventory.html" data-translate="Buy Bike">Buy Bike</a></li>
-        <li><a href="sell.html" data-translate="Sell Your Bike">Sell Your Bike</a></li>
-        <li>
-              <a
-                href="about.html"
-                aria-label="About Bike Builders"
-                data-translate="About Us"
-                >About Us</a
-              >
-            </li>
-            <li>
-              <a
-                href="book.html"
-                aria-label="Book Bike"
-                data-translate="Book Bike"
-                >Book Bike</a
-              >
-            </li>
-                  <li><a href="./updates.html" data-translate="Updates">Updates</a></li>
+        <li><a href="inventory.html" data-translate="Buy Car">Buy Car</a></li>
+        <li><a href="sell.html" data-translate="Sell Your Car">Sell Your Car</a></li>
+        <li><a href="about.html" data-translate="About Us">About Us</a></li>
+                  <li><a href="#" data-translate="Updates">Updates</a></li>
           <li><a href="contact.html" data-translate="Contact">Contact</a></li>
       </ul>
       <div class="login-btn">
         <button data-translate="Get the Quote">Get the Quote</button>
       </div>
-      <div class="theme-toggle mobile-theme-toggle">
-          <label for="mobileDarkModeToggle" class="toggle-label">
-            <i class="fas fa-sun"></i>
-            <i class="fas fa-moon"></i>
-            <span class="toggle-ball"></span>
-          </label>
-        </div>
     `;
 
         document.body.appendChild(mobileMenu);
@@ -1966,84 +1986,6 @@
         }
       }
     </script>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const darkModeToggle = document.getElementById("darkModeToggle");
-        const mobileDarkModeToggle = document.getElementById(
-          "mobileDarkModeToggle"
-        );
-
-        // Check for saved user preference or system preference
-        function checkDarkModePreference() {
-          const savedTheme = localStorage.getItem("theme");
-          const systemPrefersDark =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-          if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
-            document.body.classList.add("dark-mode");
-            if (darkModeToggle) darkModeToggle.checked = true;
-            if (mobileDarkModeToggle) mobileDarkModeToggle.checked = true;
-          }
-        }
-
-        // Initialize dark mode
-        checkDarkModePreference();
-
-        // Desktop toggle
-        if (darkModeToggle) {
-          darkModeToggle.addEventListener("change", function () {
-            if (this.checked) {
-              document.body.classList.add("dark-mode");
-              localStorage.setItem("theme", "dark");
-            } else {
-              document.body.classList.remove("dark-mode");
-              localStorage.setItem("theme", "light");
-            }
-            // Sync mobile toggle
-            if (mobileDarkModeToggle) {
-              mobileDarkModeToggle.checked = this.checked;
-            }
-          });
-        }
-
-        // Mobile toggle
-        if (mobileDarkModeToggle) {
-          mobileDarkModeToggle.addEventListener("change", function () {
-            if (this.checked) {
-              document.body.classList.add("dark-mode");
-              localStorage.setItem("theme", "dark");
-            } else {
-              document.body.classList.remove("dark-mode");
-              localStorage.setItem("theme", "light");
-            }
-            // Sync desktop toggle
-            if (darkModeToggle) {
-              darkModeToggle.checked = this.checked;
-            }
-          });
-        }
-
-        // Watch for system theme changes
-        window
-          .matchMedia("(prefers-color-scheme: dark)")
-          .addEventListener("change", (e) => {
-            const newColorScheme = e.matches ? "dark" : "light";
-            if (!localStorage.getItem("theme")) {
-              // Only if user hasn't set a preference
-              if (newColorScheme === "dark") {
-                document.body.classList.add("dark-mode");
-                if (darkModeToggle) darkModeToggle.checked = true;
-                if (mobileDarkModeToggle) mobileDarkModeToggle.checked = true;
-              } else {
-                document.body.classList.remove("dark-mode");
-                if (darkModeToggle) darkModeToggle.checked = false;
-                if (mobileDarkModeToggle) mobileDarkModeToggle.checked = false;
-              }
-            }
-          });
-      });
-    </script>
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-ETL311CBE6"
@@ -2057,102 +1999,37 @@
 
       gtag("config", "G-ETL311CBE6");
     </script>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        // Get modal elements
-        const whatsappModal = document.getElementById("whatsappModal");
-        const callModal = document.getElementById("callModal");
-
-        // Get trigger buttons
-        const whatsappTrigger = document.getElementById("whatsappTrigger");
-        const callTrigger = document.getElementById("callTrigger");
-
-        // Get close buttons
-        const closeButtons = document.getElementsByClassName("close");
-
-        // When user clicks WhatsApp button
-        whatsappTrigger.addEventListener("click", function (e) {
-          e.preventDefault();
-          whatsappModal.style.display = "block";
-        });
-
-        // When user clicks Call button
-        callTrigger.addEventListener("click", function (e) {
-          e.preventDefault();
-          callModal.style.display = "block";
-        });
-
-        // When user clicks on close button
-        Array.from(closeButtons).forEach((button) => {
-          button.addEventListener("click", function () {
-            whatsappModal.style.display = "none";
-            callModal.style.display = "none";
-          });
-        });
-
-        // When user clicks outside the modal
-        window.addEventListener("click", function (event) {
-          if (event.target == whatsappModal) {
-            whatsappModal.style.display = "none";
-          }
-          if (event.target == callModal) {
-            callModal.style.display = "none";
-          }
-        });
-
-        // Handle number selection for WhatsApp
-        const whatsappOptions =
-          whatsappModal.querySelectorAll(".number-option");
-        whatsappOptions.forEach((option) => {
-          option.addEventListener("click", function () {
-            const number = this.getAttribute("data-number");
-            window.open(`https://wa.me/${number}`, "_blank");
-            whatsappModal.style.display = "none";
-          });
-        });
-
-        // Handle number selection for Call
-        const callOptions = callModal.querySelectorAll(".number-option");
-        callOptions.forEach((option) => {
-          option.addEventListener("click", function () {
-            const number = this.getAttribute("data-number");
-            window.location.href = `tel:${number}`;
-            callModal.style.display = "none";
-          });
-        });
-      });
-    </script>
-    <div class="bike-popup-overlay">
-      <div class="bike-popup">
+    <div class="Car-popup-overlay">
+      <div class="Car-popup">
         <button class="close-popup">&times;</button>
         <div class="popup-content">
           <div class="popup-image-container">
-            <img id="popup-bike-image" src="" alt="Bike Image" />
+            <img id="popup-Car-image" src="" alt="Car Image" />
           </div>
           <div class="popup-details">
-            <h2 id="popup-bike-title"></h2>
-            <span class="model" id="popup-bike-model"></span>
+            <h2 id="popup-Car-title"></h2>
+            <span class="model" id="popup-Car-model"></span>
             <div class="details">
               <div class="detail-item">
                 <i class="fas fa-tachometer-alt"></i>
-                <span id="popup-bike-km"></span>
+                <span id="popup-Car-km"></span>
               </div>
               <div class="detail-item">
                 <i class="fas fa-user"></i>
-                <span id="popup-bike-owner"></span>
+                <span id="popup-Car-owner"></span>
               </div>
               <div class="detail-item">
                 <i class="fas fa-gas-pump"></i>
-                <span id="popup-bike-fuel"></span>
+                <span id="popup-Car-fuel"></span>
               </div>
               <div class="detail-item">
                 <i class="fas fa-calendar-alt"></i>
-                <span id="popup-bike-age"></span>
+                <span id="popup-Car-age"></span>
               </div>
             </div>
             <div class="price-container">
-              <div class="price" id="popup-bike-price"></div>
-              <div class="emi" id="popup-bike-emi"></div>
+              <div class="price" id="popup-Car-price"></div>
+              <div class="emi" id="popup-Car-emi"></div>
             </div>
 
             <button class="contact-btn">Contact Seller</button>
@@ -2162,62 +2039,266 @@
     </div>
     <div class="floating-buttons">
       <a
-        href="#"
+        href="https://wa.me/918210283582"
         class="floating-btn whatsapp-btn"
         data-tooltip="Chat on WhatsApp"
         aria-label="Chat on WhatsApp"
-        id="whatsappTrigger"
       >
         <i class="fa-brands fa-whatsapp fa-bounce"></i>
       </a>
-
-      <!-- YouTube Button (unchanged) -->
       <a
-        href="https://youtube.com/@bikebuilders-vo2nm?feature=shared"
+        href="https://youtube.com/@Carbuilders-vo2nm?feature=shared"
         class="floating-btn youtube-btn"
         data-tooltip="Watch on YouTube"
         aria-label="Watch on YouTube"
       >
         <i class="fa-brands fa-youtube fa-beat-fade" style="color: #ff0000"></i>
       </a>
-
-      <!-- Call Button -->
       <a
-        href="#"
+        href="tel:+918210283582"
         class="floating-btn call-btn"
         data-tooltip="Call Us"
         aria-label="Call Us"
-        id="callTrigger"
       >
         <i class="fa-solid fa-phone-volume fa-shake"></i>
       </a>
     </div>
+    <div class="mobile-filters-container">
+      <div class="mobile-filters-inner">
+        <button class="close-filters-btn">&times;</button>
+        <div class="filters-container">
+          <h3 data-translate="Filters">Filters</h3>
+          <div class="filter-group">
+            <button class="filter-btn" data-filter="all">All Cars</button>
+          </div>
 
-    
-    <div id="whatsappModal" class="modal">
-      <div class="modal-content">
-        <span class="close">&times;</span>
-        <h3>Choose WhatsApp Number</h3>
-        <button class="number-option" data-number="918210283582">
-          +91 82102 83582
-        </button>
-        <button class="number-option" data-number="919876543210">
-          +91 98358 44897
-        </button>
-      </div>
-    </div>
+          <div class="filter-group">
+            <button class="filter-btn" data-filter="price">
+              Price <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="filter-dropdown" id="price-dropdown-mobile">
+              <div class="price-range">
+                <div class="range-inputs">
+                  <input
+                    type="number"
+                    id="min-price-mobile"
+                    placeholder="Min"
+                    min="0"
+                  />
+                  <span>to</span>
+                  <input
+                    type="number"
+                    id="max-price-mobile"
+                    placeholder="Max"
+                    min="0"
+                  />
+                </div>
+                <div class="price-presets">
+                  <button class="price-preset" data-min="0" data-max="50000">
+                    Under 50K
+                  </button>
+                  <button
+                    class="price-preset"
+                    data-min="50000"
+                    data-max="100000"
+                  >
+                    50K-1L
+                  </button>
+                  <button
+                    class="price-preset"
+                    data-min="100000"
+                    data-max="200000"
+                  >
+                    1L-2L
+                  </button>
+                  <button
+                    class="price-preset"
+                    data-min="200000"
+                    data-max="500000"
+                  >
+                    2L-5L
+                  </button>
+                  <button class="price-preset" data-min="500000">5L+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="filter-group">
+            <button class="filter-btn" data-filter="brand">
+              Brand <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="filter-dropdown" id="brand-dropdown-mobile">
+              <div class="filter-options brand-options">
+                <button class="filter-option" data-brand="Audi">Audi</button>
+                <button class="filter-option" data-brand="Bentley">
+                  Bentley
+                </button>
+                <button class="filter-option" data-brand="BMW">BMW</button>
+                <button class="filter-option" data-brand="Chevrolet">
+                  Chevrolet
+                </button>
+                <button class="filter-option" data-brand="Chrysler">
+                  Chrysler
+                </button>
+                <button class="filter-option" data-brand="Ferrari">
+                  Ferrari
+                </button>
+                <button class="filter-option" data-brand="FIAT">FIAT</button>
+                <button class="filter-option" data-brand="Ford">Ford</button>
+                <button class="filter-option" data-brand="Honda">Honda</button>
+                <button class="filter-option" data-brand="Hyundai">
+                  Hyundai
+                </button>
+                <button class="filter-option" data-brand="Isuzu">Isuzu</button>
+                <button class="filter-option" data-brand="Jaguar">
+                  Jaguar
+                </button>
+                <button class="filter-option" data-brand="Jeep">Jeep</button>
+                <button class="filter-option" data-brand="Kia">Kia</button>
+                <button class="filter-option" data-brand="Lamborghini">
+                  Lamborghini
+                </button>
+                <button class="filter-option" data-brand="Land Rover">
+                  Land Rover
+                </button>
+                <button class="filter-option" data-brand="Lexus">Lexus</button>
+                <button class="filter-option" data-brand="Lotus">Lotus</button>
+                <button class="filter-option" data-brand="Maybach">
+                  Maybach
+                </button>
+                <button class="filter-option" data-brand="Mazda">Mazda</button>
+                <button class="filter-option" data-brand="McLaren">
+                  McLaren
+                </button>
+                <button class="filter-option" data-brand="Mercedes-Benz">
+                  Mercedes-Benz
+                </button>
+                <button class="filter-option" data-brand="MINI">MINI</button>
+                <button class="filter-option" data-brand="Mitsubishi">
+                  Mitsubishi
+                </button>
+                <button class="filter-option" data-brand="Nissan">
+                  Nissan
+                </button>
+                <button class="filter-option" data-brand="Porsche">
+                  Porsche
+                </button>
+                <button class="filter-option" data-brand="Rolls-Royce">
+                  Rolls-Royce
+                </button>
+                <button class="filter-option" data-brand="SRT">SRT</button>
+                <button class="filter-option" data-brand="Suzuki">
+                  Suzuki
+                </button>
+                <button class="filter-option" data-brand="Toyota">
+                  Toyota
+                </button>
+                <button class="filter-option" data-brand="Volkswagen">
+                  Volkswagen
+                </button>
+                <button class="filter-option" data-brand="Volvo">Volvo</button>
+              </div>
+            </div>
+          </div>
 
-    
-    <div id="callModal" class="modal">
-      <div class="modal-content">
-        <span class="close">&times;</span>
-        <h3>Choose Number to Call</h3>
-        <button class="number-option" data-number="918210283582">
-          +91 82102 83582
-        </button>
-        <button class="number-option" data-number="919876543210">
-          +91 98358 44897
-        </button>
+          <!-- Year filter -->
+          <div class="filter-group">
+            <button class="filter-btn" data-filter="year">
+              Year <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="filter-dropdown" id="year-dropdown-mobile">
+              <div class="year-slider">
+                <div class="slider-container">
+                  <input
+                    type="range"
+                    id="year-min-mobile"
+                    min="2015"
+                    max="2024"
+                    value="2015"
+                    step="1"
+                  />
+                  <input
+                    type="range"
+                    id="year-max-mobile"
+                    min="2015"
+                    max="2024"
+                    value="2024"
+                    step="1"
+                  />
+                </div>
+                <div class="year-values">
+                  <span id="year-min-value-mobile">2015</span>
+                  <span>to</span>
+                  <span id="year-max-value-mobile">2024</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KM Driven filter -->
+          <div class="filter-group">
+            <button class="filter-btn" data-filter="km">
+              KM Driven <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="filter-dropdown" id="km-dropdown-mobile">
+              <div class="km-slider">
+                <div class="slider-container">
+                  <input
+                    type="range"
+                    id="km-min-mobile"
+                    min="0"
+                    max="50000"
+                    value="0"
+                    step="500"
+                  />
+                  <input
+                    type="range"
+                    id="km-max-mobile"
+                    min="0"
+                    max="50000"
+                    value="50000"
+                    step="500"
+                  />
+                </div>
+                <div class="km-values">
+                  <span id="km-min-value-mobile">0</span>
+                  <span>to</span>
+                  <span id="km-max-value-mobile">50,000</span>
+                  <span>km</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ownership filter -->
+          <div class="filter-group">
+            <button class="filter-btn" data-filter="owner">
+              Ownership <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="filter-dropdown" id="owner-dropdown-mobile">
+              <div class="filter-options ownership-options">
+                <button class="filter-option" data-owner="1">1st Owner</button>
+                <button class="filter-option" data-owner="2">2nd Owner</button>
+                <button class="filter-option" data-owner="3">3+ Owner</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fuel Type filter -->
+          <div class="filter-group">
+            <button class="filter-btn" data-filter="fuel">
+              Fuel Type <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="filter-dropdown" id="fuel-dropdown-mobile">
+              <div class="filter-options fuel-options">
+                <button class="filter-option" data-fuel="Petrol">Petrol</button>
+                <button class="filter-option" data-fuel="Electric">
+                  Electric
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </body>

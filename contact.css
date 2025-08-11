@@ -4,50 +4,10 @@
   height: auto;
   overflow: hidden;
 }
-
-.nav-links a.active{
-  color: black !important;
-}
-.dark-mode .nav-links a.active{
-  color: lightgray !important;
-}
-.login-btn button{
-  background-color: white !important;
-  color: black !important;
-  border: 1px solid var(--primary-color);
-  border-radius: 25px;
-  padding: 8px 25px;
-  font-family: "Poppins", sans-serif;
-  font-size: 18px;
-  cursor: pointer;
-  transition: all 0.3s;
-  position: relative;
-  overflow: hidden;
-  z-index: 1;
-}
-.dark-mode .login-btn button {
-  background-color: var(--secondary-color) !important;
-  color: white !important;
-  border: 1px solid var(--primary-color);
-  border-radius: 25px;
-  padding: 8px 25px;
-  font-family: "Poppins", sans-serif;
-  font-size: 18px;
-  cursor: pointer;
-  transition: all 0.3s;
-  position: relative;
-  overflow: hidden;
-  z-index: 1;
-}
 .contact-section {
   background-color: white;
   padding: 10px 1%;
-  color: black;
-}
-.dark-mode .contact-section {
-  background-color: var(--secondary-color);
-  padding: 10px 1%;
-  color: white;
+  color: rgb(0, 0, 0);
 }
 
 .section-header {
@@ -58,22 +18,11 @@
 .section-header h2 {
   font-size: 2.5rem;
   margin-bottom: 15px;
-  color: black;
-}
-.dark-mode .section-header h2 {
-  font-size: 2.5rem;
-  margin-bottom: 15px;
-  color: white;
+  color: rgb(0, 0, 0);
 }
 
 .section-header p {
   color: rgba(0, 0, 0, 0.7);
-  font-size: 1.1rem;
-  max-width: 700px;
-  margin: 0 auto;
-}
-.dark-mode .section-header p {
-  color: rgba(255, 255, 255, 0.7);
   font-size: 1.1rem;
   max-width: 700px;
   margin: 0 auto;
@@ -99,7 +48,6 @@
   position: relative;
   overflow: hidden;
 }
-
 
 .contact-card::before {
   content: '';
@@ -128,7 +76,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1.8rem;
-  color: white;
+  color: rgb(0, 0, 0);
   transition: all 0.3s ease;
 }
 .card-icon-whatsapp {
@@ -141,7 +89,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1.8rem;
-  color: white;
+  color: rgb(0, 0, 0);
   transition: all 0.3s ease;
 }
 .card-icon-locations {
@@ -154,7 +102,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1.8rem;
-  color: white;
+  color: rgb(0, 0, 0);
   transition: all 0.3s ease;
 }
 .card-icon-social {
@@ -167,7 +115,7 @@
   align-items: center;
   justify-content: center;
   font-size: 1.8rem;
-  color: white;
+  color: rgb(0, 0, 0);
   transition: all 0.3s ease;
 }
 
@@ -178,14 +126,7 @@
 .contact-card h3 {
   font-size: 1.5rem;
   margin-bottom: 15px;
-  color: black;
-  position: relative;
-}
-
-.dark-mode .contact-card h3 {
-  font-size: 1.5rem;
-  margin-bottom: 15px;
-  color: white;
+  color: rgb(0, 0, 0);
   position: relative;
 }
 
@@ -212,20 +153,8 @@
   font-size: 1rem;
   transition: color 0.4s;
 }
-.dark-mode .contact-card p {
-  color: rgba(255, 255, 255, 0.7);
-  line-height: 1.6;
-  margin-bottom: 15px;
-  font-size: 1rem;
-  transition: color 0.4s;
-}
-
 
 .contact-card:hover p {
-  color: black;
-}
-
-.dark-mode .contact-card:hover p {
   color: white;
 }
 
@@ -245,7 +174,7 @@
 }
 
 .contact-btn.disabled {
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.1);
   cursor: default;
 }
 
@@ -320,13 +249,19 @@
 .social-btn.yt {
   background-color: #ff0000;
 }
+.social-btn.tw {
+  background-color: #1DA1F2;
+}
 
 .social-btn:hover {
   transform: translateY(-5px) scale(1.1);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
+
+/* Responsive Styles */
 @media (max-width: 768px) {
 
+  
   .section-header h2 {
     font-size: 2rem;
   }
@@ -357,4 +292,97 @@
     height: 60px;
     font-size: 1.5rem;
   }
+}
+
+/* =================================
+   DARK THEME STYLES
+   ================================= */
+[data-theme='dark'] .contact-section {
+  background-color: #121212; /* Dark background for the whole section */
+  color: #e0e0e0; /* Lighter text color */
+}
+
+[data-theme='dark'] .section-header h2 {
+  color: #ffffff; /* White heading */
+}
+
+[data-theme='dark'] .section-header p {
+  color: rgba(255, 255, 255, 0.7); /* Semi-transparent white for subheading */
+}
+
+[data-theme='dark'] .contact-card {
+  background: #1e1e1e; /* Darker card background */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Lighter border */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'] .contact-card h3 {
+  color: #ffffff; /* White card titles */
+}
+
+[data-theme='dark'] .contact-card p {
+  color: rgba(255, 255, 255, 0.7); /* Lighter paragraph text in cards */
+}
+
+[data-theme='dark'] .contact-card:hover p {
+  color: #ffffff; /* Make text fully white on hover */
+}
+
+[data-theme='dark'] .card-icon {
+    color: #ffffff; /* Make icon color white */
+    background: linear-gradient(135deg, #A32919, #8B0000); /* Darker gradient for icon background */
+}
+
+[data-theme='dark'] .card-icon-whatsapp,
+[data-theme='dark'] .card-icon i {
+    color: #ffffff;
+}
+
+[data-theme='dark'] .card-icon-locations,
+[data-theme='dark'] .card-icon-social {
+    background: #333333; /* Dark background for these icons */
+}
+
+/* --- Dark Mode Styles for Navbar & Footer --- */
+
+[data-theme='dark'] .navbar {
+  background-color: #1c1c1c; /* A slightly lighter dark for the navbar */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'] .nav-links a {
+  color: #e0e0e0; /* Off-white for nav links */
+}
+
+[data-theme='dark'] .nav-links a:hover,
+[data-theme='dark'] .nav-links a.active {
+  color: #ffffff; /* Pure white for active/hover links */
+  border-bottom-color: #ffffff;
+}
+
+[data-theme='dark'] .footer {
+  background-color: #121212; /* Dark background for the footer */
+  color: rgba(255, 255, 255, 0.7); /* Light text for footer paragraphs */
+  border-top: 1px solid #333;
+}
+
+[data-theme='dark'] .footer-section h3 {
+  color: #ffffff; /* White headings in the footer */
+}
+
+[data-theme='dark'] .footer-section ul li a {
+  color: rgba(255, 255, 255, 0.7); /* Light color for footer links */
+}
+
+[data-theme='dark'] .footer-section ul li a:hover {
+  color: #ffffff; /* White on hover */
+}
+
+[data-theme='dark'] .footer-bottom {
+  background-color: #000000; /* Black for the very bottom of the footer */
+  color: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme='dark'] .footer-bottom a {
+    color: rgba(255, 255, 255, 0.6) !important; /* Use important to override inline style */
 }
