@@ -125,18 +125,6 @@ function initializeMobileMenu() {
         </a>
       </li>
     </ul>
-    <div class="theme-toggle" style="margin: 20px 0; display: flex; justify-content: center;">
-      <input
-        type="checkbox"
-        id="mobileDarkModeToggle"
-        aria-label="Toggle dark mode"
-      />
-      <label for="mobileDarkModeToggle" class="toggle-label">
-        <i class="fas fa-sun"></i>
-        <i class="fas fa-moon"></i>
-        <span class="toggle-ball"></span>
-      </label>
-    </div>
     <div class="login-btn">
       <a href="/getquote.html">
         <button aria-label="Get a quote for your Car" data-translate="Get the Quote">
@@ -263,7 +251,7 @@ function initializeCarSlider() {
 }
 
 function fetchFeaturedCars() {
-  fetch("https://Car-builders.onrender.com/api/Cars?limit=10")
+  fetch("https://alfa-motors.onrender.com/api/Cars?limit=10")
     .then((response) => {
       if (!response.ok) {
         throw new Error("Network response was not ok");
@@ -766,65 +754,6 @@ function initializeGoogleAnalytics() {
   gtag("config", "G-ETL311CBE6");
 }
 
-// Theme Toggle Functionality
-function initializeThemeToggle() {
-  const darkModeToggle = document.getElementById("darkModeToggle");
-  // Only one toggle on desktop for this page
-  const mobileDarkModeToggle = null;
-
-  // Check for saved user preference or system preference
-  function checkDarkModePreference() {
-    const savedTheme = localStorage.getItem("theme");
-    const systemPrefersDark =
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
-      document.body.classList.add("dark-mode");
-      if (darkModeToggle) darkModeToggle.checked = true;
-    } else {
-      document.body.classList.remove("dark-mode");
-      if (darkModeToggle) darkModeToggle.checked = false;
-    }
-  }
-
-  // Initialize dark mode
-  checkDarkModePreference();
-
-  // Desktop toggle
-  if (darkModeToggle) {
-    darkModeToggle.addEventListener("change", function () {
-      if (this.checked) {
-        document.body.classList.add("dark-mode");
-        localStorage.setItem("theme", "dark");
-      } else {
-        document.body.classList.remove("dark-mode");
-        localStorage.setItem("theme", "light");
-      }
-    });
-  }
-
-  // Mobile toggle
-  // No mobile toggle for this page
-
-  // Watch for system theme changes
-  window
-    .matchMedia("(prefers-color-scheme: dark)")
-    .addEventListener("change", (e) => {
-      const newColorScheme = e.matches ? "dark" : "light";
-      if (!localStorage.getItem("theme")) {
-        // Only if user hasn't set a preference
-        if (newColorScheme === "dark") {
-          document.body.classList.add("dark-mode");
-          if (darkModeToggle) darkModeToggle.checked = true;
-        } else {
-          document.body.classList.remove("dark-mode");
-          if (darkModeToggle) darkModeToggle.checked = false;
-        }
-      }
-    });
-}
-
 // Initialize all functionality when DOM is loaded
 document.addEventListener("DOMContentLoaded", function () {
   initializeHeroSlider();
@@ -833,11 +762,6 @@ document.addEventListener("DOMContentLoaded", function () {
   initializeStatsObserver();
   initializeCarSlider();
   initializeTranslation();
-  
-  // Initialize theme toggle with a small delay to ensure mobile menu is created
-  setTimeout(() => {
-    initializeThemeToggle();
-  }, 100);
   
   // Load Google Analytics script
   const gaScript = document.createElement("script");
